@@ -1,0 +1,8 @@
+.bin/
+.vendor/
+**/.terraform/
+**/.coder/
+**/*.tfstate*
+docker/workstation/coder-tls.crt
+docker/workstation/coder-agent
+.DS_Store

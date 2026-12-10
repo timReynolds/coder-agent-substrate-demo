@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: coder-workstations
+---
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: coder-workstation-pool
+  namespace: coder-workstations
+  labels:
+    workload: coder-workstation
+spec:
+  replicas: 2
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.1
+  sandboxClasses:
+    - name: gvisor
+  template:
+    resources:
+      requests:
+        cpu: 250m
+        memory: 1Gi
+      limits:
+        cpu: "2"
+        memory: 2Gi
